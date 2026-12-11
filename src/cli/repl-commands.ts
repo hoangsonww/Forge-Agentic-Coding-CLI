@@ -35,13 +35,7 @@ export interface SlashCommand {
   aliases?: string[];
   description: string;
   category:
-    | 'Agentic'
-    | 'Session'
-    | 'Modes'
-    | 'Knowledge'
-    | 'Models'
-    | 'Infrastructure'
-    | 'Shortcut';
+    'Agentic' | 'Session' | 'Modes' | 'Knowledge' | 'Models' | 'Infrastructure' | 'Shortcut';
   kind: SlashKind;
   passthroughTo?: string;
   template?: (args: string) => SemanticExpansion;
