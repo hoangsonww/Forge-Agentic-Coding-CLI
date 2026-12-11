@@ -15,17 +15,15 @@ import type { ModelResponse } from '../../src/types';
 const makeProvider = (name: string, available: boolean, responseContent = 'hi') => ({
   name,
   isAvailable: vi.fn(async () => available),
-  complete: vi.fn(
-    async (): Promise<ModelResponse> => ({
-      content: responseContent,
-      provider: name,
-      model: 'mock-model',
-      finishReason: 'stop',
-      durationMs: 1,
-      inputTokens: 1,
-      outputTokens: 1,
-    }),
-  ),
+  complete: vi.fn(async (): Promise<ModelResponse> => ({
+    content: responseContent,
+    provider: name,
+    model: 'mock-model',
+    finishReason: 'stop',
+    durationMs: 1,
+    inputTokens: 1,
+    outputTokens: 1,
+  })),
 });
 
 let providers: ReturnType<typeof makeProvider>[] = [];
